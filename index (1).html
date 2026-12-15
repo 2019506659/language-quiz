@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>英语初级语法练习：一般过去时与一般现在时</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: #2c3e50;
+      font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      direction: ltr;
+    }
+    header {
+      background: linear-gradient(135deg, #2c6e9b, #3a8fc4);
+      color: #fff;
+      padding: 24px 18px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      letter-spacing: .5px;
+    }
+    .goal {
+      margin: 0 auto;
+      max-width: 620px;
+      font-size: 14px;
+      opacity: .95;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 32px;
+    }
+    .status-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      margin-bottom: 14px;
+    }
+    .progress-text {
+      font-size: 14px;
+      color: #52606d;
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      height: 10px;
+      background: #e6edf3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2c6e9b, #4aa3d9);
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+    .message {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: #fdecea;
+      color: #c0392b;
+      border-radius: 8px;
+      font-size: 14px;
+      border: 1px solid #f5c6c1;
+    }
+    .question-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      margin-bottom: 14px;
+      border: 2px solid transparent;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .question-card.missing {
+      border-color: #e74c3c;
+      box-shadow: 0 0 0 3px rgba(231,76,60,.12);
+    }
+    .question-title {
+      font-size: 13px;
+      color: #2c6e9b;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .stem {
+      font-size: 17px;
+      font-weight: 600;
+      color: #1f2d3d;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 1.5px solid #dde3ea;
+      border-radius: 10px;
+      background: #fff;
+      color: #2c3e50;
+      font-size: 16px;
+      font-family: inherit;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, transform .05s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option:active {
+      transform: scale(.99);
+    }
+    .option.selected {
+      border-color: #2c6e9b;
+      background: #e8f2fa;
+      font-weight: 600;
+    }
+    .option.correct {
+      border-color: #27ae60;
+      background: #e8f8ef;
+      color: #1e8449;
+      font-weight: 600;
+    }
+    .option.wrong {
+      border-color: #e74c3c;
+      background: #fdecea;
+      color: #c0392b;
+      font-weight: 600;
+    }
+    .option.disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      display: inline-block;
+      min-width: 1.6em;
+      font-weight: 700;
+      color: #7f8c8d;
+    }
+    .option.selected .opt-letter { color: #2c6e9b; }
+    .option.correct .opt-letter { color: #1e8449; }
+    .option.wrong .opt-letter { color: #c0392b; }
+    .answer-summary {
+      margin-top: 12px;
+      padding: 12px 13px;
+      background: #f8fafc;
+      border: 1px solid #e6edf3;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .answer-summary > div {
+      margin-bottom: 4px;
+    }
+    .answer-summary strong {
+      color: #1f2d3d;
+    }
+    .explanation {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #d7e0e8;
+      color: #52606d;
+      line-height: 1.75;
+    }
+    .actions {
+      margin-top: 16px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity .15s ease, transform .05s ease;
+    }
+    .btn:active { transform: scale(.99); }
+    .btn.primary {
+      background: #2c6e9b;
+      color: #fff;
+    }
+    .btn.secondary {
+      background: #e8f2fa;
+      color: #2c6e9b;
+      border: 1.5px solid #b9d5ea;
+    }
+    .result-area {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      margin-bottom: 14px;
+      border: 1px solid #dbe7f0;
+    }
+    .score {
+      font-size: 18px;
+      color: #1f2d3d;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .score strong {
+      color: #2c6e9b;
+      font-size: 24px;
+    }
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    footer {
+      text-align: center;
+      padding: 14px 16px 24px;
+      font-size: 12px;
+      color: #95a5a6;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>英语初级语法练习</h1>
+  <p class="goal">学习目标：区分日常习惯与昨天发生的动作——一般现在时表示习惯或事实，一般过去时表示过去发生的动作。</p>
+</header>
+
+<main>
+  <div class="status-card">
+    <div class="progress-text" id="progressText">已答 0 / 5</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div id="message" class="message hidden"></div>
+  </div>
+
+  <div id="resultArea" class="result-area hidden"></div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="actions" id="answeringActions">
+    <button id="submitBtn" class="btn primary" type="button">交卷</button>
+  </div>
+</main>
+
+<footer>英语初级语法自主练习 · 离线可用</footer>
+
+<script>
+  const allQuestions = [
+    {
+      id: 'q1',
+      stem: 'I ______ to school every day.',
+      options: ['walked', 'walk', 'walking', 'walks'],
+      answer: 1,
+      explanation: '正确依据：every day 表示日常习惯，要用一般现在时；主语 I 后面用动词原形 walk。其余选项：walked 是一般过去时，与 every day 表示的日常习惯冲突；walking 不能单独作谓语，缺少 be 动词；walks 只用于第三人称单数主语，不能和 I 搭配。'
+    },
+    {
+      id: 'q2',
+      stem: 'She ______ her homework yesterday evening.',
+      options: ['does', 'do', 'did', 'doing'],
+      answer: 2,
+      explanation: '正确依据：yesterday evening 表示过去的时间，要用一般过去时；do 的过去式是 did。其余选项：does 是一般现在时第三人称单数，与 yesterday evening 冲突；do 是一般现在时原形，不能和 She 搭配，也不符合过去时间；doing 不能单独作谓语，缺少助动词或 be 动词。'
+    },
+    {
+      id: 'q3',
+      stem: 'Tom usually ______ breakfast at home, but yesterday he ate at school.',
+      options: ['eats', 'eat', 'ate', 'eating'],
+      answer: 0,
+      explanation: '正确依据：usually 表示日常习惯，要用一般现在时；主语 Tom 是第三人称单数，所以用 eats。后半句 yesterday he ate 已经说明昨天的情况，前半句仍是在说通常的习惯。其余选项：eat 与第三人称单数主语 Tom 不搭配；ate 是一般过去时，与 usually 表示的日常习惯冲突；eating 不能单独作谓语，缺少 be 动词或助动词。'
+    },
+    {
+      id: 'q4',
+      stem: 'We ______ to the park last Sunday. We often go there on weekends.',
+      options: ['go', 'goes', 'going', 'went'],
+      answer: 3,
+      explanation: '正确依据：last Sunday 表示过去的时间，要用一般过去时；go 的过去式是 went。后半句 often go 表示日常习惯，不能决定前半句的时态。其余选项：go 是一般现在时，与 last Sunday 冲突；goes 是一般现在时第三人称单数，不能和 We 搭配；going 不能单独作谓语，缺少 be 动词。'
+    },
+    {
+      id: 'q5',
+      stem: 'My father usually drives me to school. Yesterday he ______ me to school because our car didn\'t work.',
+      options: ['drive', 'drove', 'drives', 'driving'],
+      answer: 1,
+      explanation: '正确依据：Yesterday 表示过去的时间，要用一般过去时；drive 的过去式是 drove。前一句 usually drives 表示日常习惯，和 Yesterday 形成对比。其余选项：drive 是动词原形，不能体现过去时；drives 是一般现在时第三人称单数，与 Yesterday 冲突；driving 不能单独作谓语，缺少 be 动词或助动词。'
+    }
+  ];
+
+  const questionsContainer = document.getElementById('questionsContainer');
+  const progressText = document.getElementById('progressText');
+  const progressFill = document.getElementById('progressFill');
+  const message = document.getElementById('message');
+  const resultArea = document.getElementById('resultArea');
+  const answeringActions = document.getElementById('answeringActions');
+  const submitBtn = document.getElementById('submitBtn');
+
+  let currentQuestions = allQuestions.slice();
+  let answers = {};
+  let state = 'answering';
+
+  function letter(index) {
+    return String.fromCharCode(65 + index);
+  }
+
+  function updateProgress() {
+    const total = currentQuestions.length;
+    const answered = currentQuestions.filter(q => answers[q.id] !== undefined).length;
+    progressText.textContent = `已答 ${answered} / ${total}`;
+    progressFill.style.width = total ? `${(answered / total) * 100}%` : '0%';
+  }
+
+  function render() {
+    updateProgress();
+
+    questionsContainer.innerHTML = currentQuestions.map((q, idx) => {
+      const selected = answers[q.id];
+      const isResult = state === 'result';
+
+      const optionsHtml = q.options.map((opt, i) => {
+        const classes = ['option'];
+        if (selected === i) classes.push('selected');
+        if (isResult) {
+          if (i === q.answer) classes.push('correct');
+          if (selected === i && selected !== q.answer) classes.push('wrong');
+          classes.push('disabled');
+        }
+        return `<button type="button" class="${classes.join(' ')}" data-qid="${q.id}" data-opt="${i}" ${isResult ? 'disabled' : ''}>
+          <span class="opt-letter">${letter(i)}.</span>${opt}
+        </button>`;
+      }).join('');
+
+      let resultHtml = '';
+      if (isResult) {
+        const selectedText = selected !== undefined
+          ? `${letter(selected)}. ${q.options[selected]}`
+          : '未选择';
+        const correctText = `${letter(q.answer)}. ${q.options[q.answer]}`;
+
+        resultHtml = `<div class="answer-summary">
+          <div>你选择了：<strong>${selectedText}</strong></div>
+          <div>正确答案：<strong>${correctText}</strong></div>
+          <div class="explanation">解析：${q.explanation}</div>
+        </div>`;
+      }
+
+      return `<section class="question-card" id="card-${q.id}" data-qid="${q.id}">
+        <div class="question-title">第 ${idx + 1} 题</div>
+        <div class="stem">${q.stem}</div>
+        <div class="options">${optionsHtml}</div>
+        ${resultHtml}
+      </section>`;
+    }).join('');
+
+    if (state === 'result') {
+      const total = currentQuestions.length;
+      const score = currentQuestions.filter(q => answers[q.id] === q.answer).length;
+      const wrongCount = total - score;
+
+      resultArea.innerHTML = `
+        <div class="score">本轮得分：<strong>${score}</strong> / ${total}</div>
+        <div class="result-actions">
+          ${wrongCount > 0 ? `<button id="practiceWrongBtn" class="btn secondary" type="button">只练错题（${wrongCount}题）</button>` : ''}
+          <button id="restartAllBtn" class="btn primary" type="button">全部重做</button>
+        </div>
+      `;
+      resultArea.classList.remove('hidden');
+      answeringActions.classList.add('hidden');
+
+      const wrongBtn = document.getElementById('practiceWrongBtn');
+      if (wrongBtn) {
+        wrongBtn.addEventListener('click', practiceWrong);
+      }
+      const restartBtn = document.getElementById('restartAllBtn');
+      if (restartBtn) {
+        restartBtn.addEventListener('click', restartAll);
+      }
+    } else {
+      resultArea.classList.add('hidden');
+      resultArea.innerHTML = '';
+      answeringActions.classList.remove('hidden');
+    }
+  }
+
+  questionsContainer.addEventListener('click', (e) => {
+    if (state !== 'answering') return;
+
+    const btn = e.target.closest('.option');
+    if (!btn) return;
+
+    const qid = btn.dataset.qid;
+    const opt = Number(btn.dataset.opt);
+    answers[qid] = opt;
+
+    const card = btn.closest('.question-card');
+    if (card) {
+      card.querySelectorAll('.option').forEach((b) => {
+        b.classList.toggle('selected', Number(b.dataset.opt) === opt);
+      });
+      card.classList.remove('missing');
+    }
+
+    message.classList.add('hidden');
+    updateProgress();
+  });
+
+  submitBtn.addEventListener('click', () => {
+    const missing = currentQuestions.filter(q => answers[q.id] === undefined);
+
+    if (missing.length > 0) {
+      const missingNumbers = missing.map(q => currentQuestions.indexOf(q) + 1);
+      message.textContent = `还有第 ${missingNumbers.join('、')} 题未答，请完成后再交卷。`;
+      message.classList.remove('hidden');
+
+      document.querySelectorAll('.question-card').forEach(card => {
+        card.classList.remove('missing');
+      });
+
+      missing.forEach(q => {
+        const card = document.getElementById(`card-${q.id}`);
+        if (card) card.classList.add('missing');
+      });
+
+      const firstCard = document.getElementById(`card-${missing[0].id}`);
+      if (firstCard) {
+        firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+
+    state = 'result';
+    message.classList.add('hidden');
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  function practiceWrong() {
+    const wrongQuestions = currentQuestions.filter(q => answers[q.id] !== q.answer);
+    if (wrongQuestions.length === 0) return;
+
+    currentQuestions = wrongQuestions;
+    answers = {};
+    state = 'answering';
+    message.classList.add('hidden');
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function restartAll() {
+    currentQuestions = allQuestions.slice();
+    answers = {};
+    state = 'answering';
+    message.classList.add('hidden');
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  render();
+</script>
+</body>
+</html>
